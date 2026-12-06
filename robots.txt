@@ -49,4 +49,4 @@ Allow: /
 Disallow: /assets/
 Crawl-delay: 30
 
-Sitemap: https://deled.get-crash.in/sitemap.xml
+Sitemap: https://deled.courses.karplabs.in/sitemap.xml

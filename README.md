@@ -2,7 +2,7 @@
 
 Static bilingual learning website for Diploma in Elementary Education students.
 
-This project is intentionally simple: plain HTML, CSS, and JavaScript only. It is designed to deploy directly on Cloudflare Pages without a build step, login system, database, backend, or framework.
+This project is intentionally simple: plain HTML, CSS, and JavaScript only. It is configured for Cloudflare Workers Static Assets without a build step, login system, database, backend, or framework.
 
 ## LLM Handoff Summary
 
@@ -373,3 +373,15 @@ Then open `http://localhost:8000`.
 ## Current Placeholder Content
 
 The current subject/topic list is sample placeholder content. In the next iteration, replace or expand it with researched D.El.Ed syllabus-aligned content. When researching, keep the `catalog.js` structure stable and update HTML files topic by topic.
+
+## Cloudflare Worker deployment
+
+Migration status (6 December 2026): configuration prepared locally; hosted cutover and retirement of the Pages project are pending verification.
+
+Worker: `deled`. Production address: <https://deled.courses.karplabs.in/>, with `www.deled.courses.karplabs.in` as a custom-domain alias. Custom domains and canonical redirects are managed in the Cloudflare dashboard. Wrangler deliberately omits routes and disables `workers.dev` and preview URLs so later releases preserve the dashboard-managed domains.
+
+This remains a static website with no build step. Existing HTML URL handling, single-page fallback, and any `_headers` rules are preserved. `.assetsignore` excludes repository metadata, agent guidance, runtime configuration and local scratch from publishing.
+
+The `Deploy deled release` GitHub Actions workflow runs only for pushed tags whose commit belongs to `main`. Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as repository Actions secrets. Never put their values in source or documentation. Disable Cloudflare's native production and preview build triggers so ordinary commits do not publish.
+
+Create a new annotated tag on an approved main commit and push that tag to release. Check the public page, styles/scripts, clean HTML URLs, canonical redirects and a course/content link where applicable before retiring the old Pages project.
